@@ -1,0 +1,59 @@
+{
+  "nome": "Minha API local",
+  "requisicoes": [
+    {
+      "assercoes": [
+        {
+          "esperado": 200,
+          "tipo": "status"
+        },
+        {
+          "caminho": "$.status",
+          "esperado": "ok",
+          "tipo": "json_igual"
+        }
+      ],
+      "metodo": "GET",
+      "nome": "Saúde",
+      "url": "{{base}}/saude"
+    },
+    {
+      "assercoes": [
+        {
+          "esperado": 200,
+          "tipo": "status"
+        },
+        {
+          "caminho": "$.token",
+          "tipo": "json_existe"
+        }
+      ],
+      "corpo": {
+        "usuario": "operador"
+      },
+      "extrair": {
+        "token": "$.token"
+      },
+      "metodo": "POST",
+      "nome": "Login",
+      "url": "{{base}}/login"
+    },
+    {
+      "assercoes": [
+        {
+          "esperado": 200,
+          "tipo": "status"
+        }
+      ],
+      "cabecalhos": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "metodo": "GET",
+      "nome": "Área protegida",
+      "url": "{{base}}/protegido"
+    }
+  ],
+  "variaveis": {
+    "base": "http://127.0.0.1:8000"
+  }
+}
