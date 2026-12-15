@@ -1,0 +1,5 @@
+#!/bin/sh
+# ARA 497 Bancada — lançador local (Python stdlib).
+# Só faz rede para a URL que o usuário mandar testar.
+RAIZ=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+PYTHONPATH="$RAIZ/src${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m bancada.cli "$@"
